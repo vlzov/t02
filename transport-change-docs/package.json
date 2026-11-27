@@ -1,0 +1,12 @@
+{
+  "name": "transport-change-docs",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "check": "python3 scripts/check.py"
+  },
+  "dependencies": {
+    "@asciidoctor/core": "3.0.4"
+  }
+}

@@ -1,0 +1,19 @@
+= T02 Городской общественный транспорт
+
+Практика 6. Документация как код. Кургузов У. 247-2.
+
+Документация находится в link:transport-change-docs/README.adoc[transport-change-docs].
+В ней описаны границы системы, требования, модель и решение из практики 5.
+Отдельный отчет: link:T02.docx[T02.docx].
+
+Для проверки и сборки перейдите в transport-change-docs и выполните:
+
+[source,shell]
+----
+cd transport-change-docs
+npm ci
+python3 scripts/check.py
+npm run build
+----
+
+Готовые страницы появятся в transport-change-docs/build/. Для чтения откройте build/README.html.

@@ -1,0 +1,22 @@
+@startuml
+left to right direction
+actor "Диспетчер" as Dispatcher
+actor "Пассажир" as Passenger
+actor "Водитель и кондуктор" as Crew
+rectangle "Система предприятия" {
+ component "C-02 Пульт" as C02
+ component "C-01 Ядро учета" as C01
+ component "C-03 Адаптер публикации" as C03
+ component "C-04 Шлюз уведомлений" as C04
+ database "Карточки и журнал" as Store
+}
+component "Внешний пассажирский канал" as Channel
+Dispatcher -- C02 : ввод и статус
+C02 -- C01 : проверка и публикация
+C01 -- Store : карточка и события
+C01 -- C03 : версия изменения
+C03 -- Channel : публикация и подтверждение
+Channel -- Passenger : актуальные изменения
+C01 -- C04 : та же версия
+C04 -- Crew : уведомление и подтверждение
+@enduml
